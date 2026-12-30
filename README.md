@@ -111,8 +111,12 @@ npm start
 
 ## Credits
 
+Inside the package:
+
 - [SnapDOM](https://github.com/zumerlab/snapdom) by ZumerLab, MIT, draws the element.
 - The sounds are made from [Tonette](https://github.com/maybepratikk/tonette) by Pratik, MIT.
-- The noise in the pearl uses Dave Hoskins' "Hash without Sine", MIT.
+- The noise in the pearl uses [Hash without Sine](https://www.shadertoy.com/view/4djSRW) by Dave Hoskins, MIT.
+
+What we learned from: the [component 001 map](https://www.igochi.studio/component001-map) gathers the people, films and projects we studied while making this, each linked to its source.
 
 MIT, [igochi studio](https://www.igochi.studio).

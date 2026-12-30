@@ -201,7 +201,7 @@ vec4 rippleField(float r) {
   return vec4(h, s, c, rings);
 }
 
-// after Dave Hoskins, "Hash without Sine" (MIT)
+// after Dave Hoskins, "Hash without Sine" (MIT, see HASH-LICENSE.txt)
 float rippleHash(vec2 p) {
   vec3 q = fract(vec3(p.xyx) * 0.1031);
   q += dot(q, q.yzx + 33.33);
