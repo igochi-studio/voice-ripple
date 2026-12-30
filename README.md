@@ -2,7 +2,9 @@
 
 Press and hold, talk, and your app turns to liquid pearl.
 
-![A chat rippling into pearl under a press](docs/ripple.jpg)
+![Two iPhones with the same chat, one on cement and one on white, both rippling into pearl while they listen](docs/iphone.jpg)
+
+<sub>Shown in our playground. The package is the ripple itself; the phones and backgrounds are not part of it.</sub>
 
 A small package for chats, notes and any web page. Point it at an element you already have: the real messages bend under the finger, every syllable sends a ring, and letting go hands you the recording.
 
