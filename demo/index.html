@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>voice ripple, in a chat</title>
+<style>
+  * { box-sizing: border-box; } body { margin: 0; background: #fff; color: #1b1a18; font: 17px/22px system-ui, sans-serif; }
+  main { height: 100dvh; max-width: 560px; margin: auto; display: flex; flex-direction: column; }
+  #chat { flex: 1; overflow: auto; padding: 24px 20px; display: flex; flex-direction: column; gap: 8px; }
+  #chat p { margin: 0; padding: 10px 16px; border-radius: 21px; background: #efedea; max-width: 78%; align-self: flex-start; } #chat p.me { background: #1b1a18; color: #fff; align-self: flex-end; }
+  footer { display: flex; justify-content: center; gap: 8px; padding: 12px 20px max(20px, env(safe-area-inset-bottom)); }
+  button { font: 500 15px/44px system-ui, sans-serif; border: 0; border-radius: 22px; padding: 0 18px; color: inherit; background: #efedea; cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; }
+  #record { background: #1b1a18; color: #fff; } :focus-visible { outline: 2px solid #1b1a18; outline-offset: 2px; }
+</style>
+<main>
+  <div id="chat"><p>Did you make it to the pottery class?</p><p class="me">I did. My first bowl survived.</p><p>I need details. Send me a voice note</p></div>
+  <footer><button id="mic">Use my voice</button><button id="pearl">Pearl</button><button id="record">Hold to talk</button></footer>
+</main>
+<script type="module">
+import { voiceRipple, demoVoice, PALETTES } from "../src/voice-ripple.js";
+const $ = (id) => document.getElementById(id), chat = $("chat");
+
+const ripple = voiceRipple(chat, {
+  voice: demoVoice, // a made-up voice until the microphone is on
+  onnote({ blob, seconds }) {
+    const p = document.createElement("p"); p.className = "me"; p.textContent = `Voice note, ${Math.max(1, Math.round(seconds))} s`; chat.append(p); chat.scrollTop = chat.scrollHeight;
+    if (blob) { p.style.cursor = "pointer"; p.onclick = () => new Audio(URL.createObjectURL(blob)).play(); }
+  },
+});
+
+$("record").onpointerdown = (e) => { e.target.setPointerCapture(e.pointerId); ripple?.press(); }; // or hold the chat itself
+$("record").onpointerup = $("record").onpointercancel = () => ripple?.release();
+$("mic").onclick = async () => {
+  if (ripple.listening) ripple.unlisten(); else try { await ripple.listen(); } catch { $("mic").textContent = "Microphone is off"; return; }
+  $("mic").textContent = ripple.listening ? "Stop listening" : "Use my voice";
+};
+const names = Object.keys(PALETTES); let n = 0;
+$("pearl").onclick = () => { const p = names[++n % names.length]; ripple.set({ palette: p }); $("pearl").textContent = p[0].toUpperCase() + p.slice(1); };
+</script>
+</html>

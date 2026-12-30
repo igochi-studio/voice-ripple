@@ -1,0 +1,38 @@
+{
+  "name": "voice-ripple",
+  "version": "0.1.0",
+  "description": "Press and hold your app, talk, and it turns to liquid pearl. For chats, notes and any web page.",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/voice-ripple.d.ts",
+      "default": "./src/voice-ripple.js"
+    }
+  },
+  "license": "MIT",
+  "author": "igochi studio (https://www.igochi.studio)",
+  "homepage": "https://www.igochi.studio/component001",
+  "scripts": {
+    "start": "vite --open /demo/",
+    "test": "node test.mjs"
+  },
+  "dependencies": {
+    "@zumer/snapdom": "^3.12.0"
+  },
+  "files": [
+    "src"
+  ],
+  "keywords": [
+    "voice",
+    "voice-note",
+    "ripple",
+    "webgl",
+    "shader",
+    "chat",
+    "long-press"
+  ],
+  "types": "./src/voice-ripple.d.ts",
+  "devDependencies": {
+    "vite": "^8.0.0"
+  }
+}
