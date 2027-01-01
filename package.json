@@ -1,6 +1,6 @@
 {
   "name": "voice-ripple",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Press and hold your app, talk, and it turns to liquid pearl. For chats, notes and any web page.",
   "type": "module",
   "exports": {

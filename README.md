@@ -67,18 +67,18 @@ ripple.set({ palette: "moss" });
 **The wave.** Changes show from the next press.
 
 ```js
-ripple.set({ params: { bend: 60, wave: 200 } });
+ripple.set({ params: { bend: 24, wave: 200 } });
 ```
 
 | | starts at | what it does |
 |---|---|---|
-| `bend` | 34 | how far a crest moves the picture |
+| `bend` | 10 | how far a crest moves the picture, in points. Quiet by default; 34 is dramatic |
 | `wave` | 132 | the distance between crests |
 | `speed` | 430 | how fast a ring travels |
 | `fade` | 0.7 | how soon it dies away |
-| `light` | 0.3 | how strongly the crests catch the light |
-| `glowR` | 150 | how far the pearl reaches |
-| `glowVoice` | 100 | how much further a loud voice throws it |
+| `light` | 0.18 | how strongly the crests catch the light |
+| `glowR` | 100 | how far the pearl reaches |
+| `glowVoice` | 40 | how much further a loud voice throws it |
 
 **The sound.** `sound: false` for silence, or your own files by name: `sound: { press: "/tap.wav", release: "/up.wav" }`. The names are in `src/sounds.js`.
 

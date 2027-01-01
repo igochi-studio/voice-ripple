@@ -17,13 +17,13 @@ export const PARAMS = {
   front: 0.42, // envelope ahead of the ring, in wavelengths: a clean leading edge
   back: 1.15, // behind it: the wobble that makes it jelly, not water
   fade: 0.7, // 1/s
-  bend: 34, // pt, the most a crest at amplitude 1 moves the picture
-  dimple: 0.62, // depth of the press, relative to a ring of amplitude 1
+  bend: 10, // pt, the most a crest at amplitude 1 moves the picture
+  dimple: 0.5, // depth of the press, relative to a ring of amplitude 1
   dimpleR: 46, // pt
-  light: 0.3, // how much the curvature lights and shades
+  light: 0.18, // how much the curvature lights and shades
   cell: 3.2, // pt, the spacing of the mica glints: big enough to survive 3D, scaling and video
-  glowR: 150, // pt, the sheen's reach at rest
-  glowVoice: 100, // pt, how much further a loud voice throws it
+  glowR: 100, // pt, the sheen's reach at rest
+  glowVoice: 40, // pt, how much further a loud voice throws it
 };
 
 // The four shades the sheen turns through as a fold tips in the light, sRGB 0..1. Close together on purpose: pearl, not rainbow.
